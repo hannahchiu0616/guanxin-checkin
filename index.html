@@ -1019,7 +1019,8 @@ $("reportForm").onsubmit = async e => {
 };
 
 /* ---------- 管理登入（Email 驗證碼） ---------- */
-const tokKey = () => "tok:" + (OWNER_MODE ? "*" : G);
+// 同一個 github.io 底下有好幾個打卡網站（瀏覽器的儲存是共用的）：登入狀態依網址分開記，才不會互相蓋掉
+const tokKey = () => "tok:" + location.pathname.replace(/[^/]*$/, "") + ":" + (OWNER_MODE ? "*" : G);
 let TOKEN = store.get(tokKey()), ME = store.get(tokKey() + ":email");
 let onLogin = () => {};
 
